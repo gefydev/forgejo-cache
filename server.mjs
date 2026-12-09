@@ -132,6 +132,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ttlMs: Number(process.env.TTL_MS) || 300000,
     staleMs: Number(process.env.STALE_MS) || 86400000
   });
-  http.createServer((req, res) => handler(req, res).catch(() => { res.writeHead(500); res.end(); })).listen(Number(process.env.PORT) || 3000, '0.0.0.0');
+  http.createServer((req, res) => handler(req, res).catch(() => { res.writeHead(500); res.end(); })).listen(Number(process.env.PORT) || 3000); // sin host: escucha en IPv4 e IPv6 (el healthcheck usa localhost)
   console.log('[forgejo-cache] escuchando');
 }
